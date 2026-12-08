@@ -9,7 +9,7 @@ const width = 960, height = 720;
 mkdirSync(work, { recursive: true });
 const pixels = Buffer.alloc(width * height * 3);
 const depth = new Float64Array(width * height).fill(Infinity);
-for (let index = 0; index < pixels.length; index += 3) pixels.set([15, 13, 14], index);
+for (let index = 0; index < pixels.length; index += 3) pixels.set([11, 10, 10], index);
 const add = (a, b) => a.map((value, index) => value + b[index]);
 const subtract = (a, b) => a.map((value, index) => value - b[index]);
 const multiply = (a, factor) => a.map(value => value * factor);

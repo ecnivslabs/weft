@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Video, written in ASCII. Weft is a video codec from ecnivs, with picture, sound and seeking in a .sci file.">
-  <meta name="theme-color" content="#0f0d0e">
+  <meta name="description" content="Video without opaque pixels. Weft encodes frames as colored ASCII compositions with Opus audio and seeking inside a .sci archive.">
+  <meta name="theme-color" content="#0b0a0a">
   <title>Weft</title>
   <link rel="canonical" href="https://weft.ecnivs.com/">
   <meta property="og:title" content="Weft">
-  <meta property="og:description" content="Video, written in ASCII. A product of ecnivs.">
+  <meta property="og:description" content="Video without pixels. An ASCII video codec and .sci container from ecnivs.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://weft.ecnivs.com/">
   <meta property="og:image" content="https://weft.ecnivs.com/assets/banner.png">
@@ -24,18 +24,31 @@
   <header class="site-header page-width">
     <a class="wordmark" href="/" aria-label="Weft home"><span class="brand-pixels" aria-hidden="true"></span>Weft</a>
     <nav aria-label="Main navigation">
+      <a href="#problem">Problem</a>
+      <a href="#watch">Compare</a>
+      <a href="#build">Encode</a>
       <a href="/docs/">Docs</a>
       <a class="badge" href="https://github.com/ecnivslabs/weft">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
+
   <main id="main">
-    <section class="hero-region" aria-labelledby="intro-title">
+    <section class="hero-cover" aria-labelledby="intro-title">
       <div class="hero-layout page-width">
         <div class="hero-copy">
-          <h1 id="intro-title">Video, written<br>in <span class="hero-payoff">ASCII</span></h1>
+          <p class="hero-eyebrow">Weft · ASCII Video Codec &amp; .sci Container</p>
+          <h1 id="intro-title">Video<br>without<br><span class="hero-payoff">pixels</span></h1>
           <div class="hero-summary">
-            <p class="hero-description">A video codec built around colored ASCII symbols. Encode a clip and keep its picture, sound and timing together in a .sci file.</p>
-            <a class="button primary" href="/docs/encoding/">Start encoding <span aria-hidden="true">↗</span></a>
+            <p class="hero-description">Conventional codecs trap every frame inside opaque binary blocks that external tools cannot read or inspect. Weft encodes picture as colored ASCII glyphs with Opus audio and seeking in one <code>.sci</code> file.</p>
+            <div class="hero-actions">
+              <a class="button primary" href="/docs/encoding/">Start encoding <span aria-hidden="true">↗</span></a>
+              <a class="editorial-link" href="#watch">Compare with source <span aria-hidden="true">↓</span></a>
+            </div>
+            <ul class="hero-topics" aria-label="Core architecture">
+              <li>Colored ASCII Glyphs</li>
+              <li>Opus Audio + Seeking</li>
+              <li>Rust + WebAssembly</li>
+            </ul>
           </div>
         </div>
         <figure class="hero-art" data-glyph-art role="img" aria-label="The same woven knot changes from visible ASCII characters into detailed Weft glyphs and back">
@@ -44,8 +57,55 @@
         </figure>
       </div>
     </section>
+
+    <section id="problem" class="story-band" aria-labelledby="story-title">
+      <div class="page-width story-grid">
+        <div class="story-lead">
+          <p class="eyebrow">The Real Bottleneck</p>
+          <h2 id="story-title">Video stays locked inside opaque streams</h2>
+          <p>Standard encoders throw away symbol structure and bind playback to heavy decoder pipelines. Meanwhile, text-based video experiments usually drop color, break audio sync, or lose seeking.</p>
+          <div class="story-boundary">
+            <p><strong>Research scope:</strong> Weft is an active codec project aiming for lower bandwidth and playback cost. See <a href="/docs/research/">research status</a> for current measurements, tradeoffs, and targets.</p>
+          </div>
+        </div>
+
+        <ol class="problem-list">
+          <li class="problem-item">
+            <span class="problem-num">01</span>
+            <div>
+              <h3>Opaque codecs hide frame structure from your tools</h3>
+              <p class="problem-pain">Conventional formats pack images into frequency transforms and motion vectors. Reading or manipulating visual structure means decoding an opaque stream back to raw pixels first.</p>
+              <p class="problem-resolution">Weft fits every frame into layered printable ASCII cells with color attributes and reflections, preserving an explicit symbol representation from storage through display.</p>
+            </div>
+          </li>
+          <li class="problem-item">
+            <span class="problem-num">02</span>
+            <div>
+              <h3>ASCII video hacks strip sound and break scrubbing</h3>
+              <p class="problem-pain">Terminal renderers and text dumps drop audio tracks, drift on variable frame rates, and force linear playback from the first frame.</p>
+              <p class="problem-resolution">One <code>.sci</code> archive binds fitted glyph compositions, Opus audio, explicit presentation times, checksums, and independent seek chunks playable over HTTP byte ranges.</p>
+            </div>
+          </li>
+          <li class="problem-item">
+            <span class="problem-num">03</span>
+            <div>
+              <h3>Custom formats split encoding and playback stacks</h3>
+              <p class="problem-pain">Shipping a non-standard visual codec normally forces separate C decoders, server transcoding, and mismatched browser renderers.</p>
+              <p class="problem-resolution">One portable Rust codec reads and decodes <code>.sci</code> files natively or inside browser WebAssembly workers, keeping Canvas and WebGL2 frames identical.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section id="watch" class="comparison-section page-width" aria-labelledby="comparison-title">
-      <div class="section-heading"><h2 id="comparison-title">Guess which one is Weft</h2><p>One source, one encoded with Weft. Click a clip to find out.</p></div>
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow">Blind Test</p>
+          <h2 id="comparison-title">Guess which one is Weft</h2>
+        </div>
+        <p class="section-sub">One clip is the original video; one is encoded with Weft. Click a clip to find out.</p>
+      </div>
       <div class="comparison" data-comparison data-media="">
         <div class="comparison-grid">
           <button type="button" class="guess-option" data-choice="0" aria-label="Choose clip A as Weft" disabled>
@@ -61,24 +121,113 @@
         <noscript><p>The source is on the left; Weft is on the right. Enable JavaScript to try the comparison.</p></noscript>
       </div>
     </section>
-    <div class="product-region">
-      <section class="product-section page-width" aria-labelledby="product-title">
-        <h2 id="product-title">Inside .sci</h2>
-        <div class="feature-grid">
-          <div><h3>ASCII picture</h3><p>Each frame is a composition of colored glyphs. The decoder draws those symbols to produce the picture.</p></div>
-          <div><h3>Sound and seeking</h3><p>Audio, frame timing and seek points share the archive. A player can read it progressively and move through the timeline.</p></div>
-          <div><h3>Your stack</h3><p>Use the Rust libraries or CLI. The same decoder runs in browser workers through WebAssembly.</p></div>
+
+    <section class="product-region" aria-labelledby="product-title">
+      <div class="product-section page-width">
+        <div class="spec-grid">
+          <div class="spec-lead">
+            <p class="eyebrow">Inside .sci</p>
+            <h2 id="product-title">Built to inspect, seek, and verify</h2>
+            <p>Every archive pairs deterministic visual records with bounded delivery so players stay predictable without hidden transcoding.</p>
+            <a class="editorial-link" href="/docs/architecture/">Read architecture docs <span aria-hidden="true">↗</span></a>
+          </div>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt><span>01 / Glyphs</span><strong>Layered ASCII picture</strong></dt>
+              <dd>Frames partition into spatial groups of printable glyphs, color attributes, and reflections, keeping every picture structured as symbols rather than raw pixels.</dd>
+            </div>
+            <div class="spec-row">
+              <dt><span>02 / Container</span><strong>Self-contained seekable archive</strong></dt>
+              <dd>Prepared renditions, presentation timing, Opus audio, checksums, and independent seek boundaries live together for byte-range playback.</dd>
+            </div>
+            <div class="spec-row">
+              <dt><span>03 / Runtime</span><strong>Portable Rust and WebAssembly</strong></dt>
+              <dd><code>crates/weft</code> decodes archives without FFmpeg or a web server, running the same validated path in CLI tools and browser workers.</dd>
+            </div>
+          </dl>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
+
     <section id="build" class="build-section page-width" aria-labelledby="build-title">
-      <div class="build-copy"><h2 id="build-title">Encode your first clip</h2><p class="section-copy">Prepare a video from the command line, then use the archive in your application.</p><div class="build-links"><a class="button primary" href="/docs/encoding/">Encoding guide <span aria-hidden="true">↗</span></a><a class="editorial-link" href="/docs/integration/">Integration guide</a></div></div>
-      <div class="command-window"><pre><code>weft encode input.mp4 output.sci
-weft inspect output.sci</code></pre><a class="editorial-link" href="/docs/sci/">Read the format specification <span aria-hidden="true">↗</span></a></div>
+      <div class="build-copy">
+        <p class="eyebrow">Start Here</p>
+        <h2 id="build-title">Encode your first clip</h2>
+        <p class="section-copy">Prepare an archive from the command line, inspect its tracks and seek index, then decode frames or embed the Rust reader.</p>
+        <div class="build-links">
+          <a class="button primary" href="/docs/encoding/">Encoding guide <span aria-hidden="true">↗</span></a>
+          <a class="editorial-link" href="/docs/integration/">Integration guide</a>
+        </div>
+      </div>
+      <div class="command-window">
+        <div class="command-bar">
+          <span>weft-cli</span>
+          <span>.sci</span>
+        </div>
+        <pre><code>weft encode input.mp4 output.sci
+weft inspect output.sci
+weft decode output.sci 30 frame.ppm</code></pre>
+        <div class="command-foot">
+          <a class="editorial-link" href="/docs/sci/">Read the format specification <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="site-footer page-width">
-    <div class="footer-top"><div><a class="wordmark" href="#main"><span class="brand-pixels" aria-hidden="true"></span>Weft</a><p>A product of <a href="https://ecnivs.com">ecnivs</a>.</p></div><nav aria-label="Footer navigation"><a href="/docs/">Documentation</a><a href="https://github.com/ecnivslabs/weft">GitHub</a><a href="https://github.com/ecnivslabs/weft/blob/master/LICENSE">License</a></nav></div>
+
+  <footer class="site-footer">
+    <div class="footer-grain" aria-hidden="true"></div>
+    <div class="page-width footer-inner">
+      <nav class="footer-grid" aria-label="Footer navigation">
+        <div class="footer-identity">
+          <a class="footer-brand" href="https://ecnivs.com/" aria-label="ecnivs home">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" aria-hidden="true"><defs><linearGradient id="ecnivs-orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="hsl(18,71%,53%)"/><stop offset="100%" stop-color="hsl(18,71%,63%)"/></linearGradient></defs><path d="M 4.892 8.777 A 6.5 6.5 0 0 1 17.108 13.223" stroke="#F1ECE2" stroke-width="5" stroke-linecap="round"/><path d="M 4.892 8.777 A 6.5 6.5 0 0 1 17.108 13.223" transform="rotate(180 16 16)" stroke="url(#ecnivs-orange)" stroke-width="5" stroke-linecap="round"/></svg>
+            <span>ecnivs</span>
+          </a>
+          <p>Software built for efficiency.</p>
+          <a class="footer-email" href="mailto:hello@ecnivs.com">hello@ecnivs.com</a>
+        </div>
+        <div class="footer-column">
+          <h2>Explore</h2>
+          <a href="https://ecnivs.com/about/">About ecnivs</a>
+          <a href="https://ecnivs.com/dashboard">Dashboard</a>
+          <a href="https://ecnivs.com/#videos">Videos</a>
+          <a href="https://ecnivs.com/support/">Support</a>
+        </div>
+        <div class="footer-column">
+          <h2>Labs</h2>
+          <a href="https://pixie.ecnivs.com" target="_blank" rel="noreferrer">Pixie <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+          <a href="https://olive.ecnivs.com" target="_blank" rel="noreferrer">Olive <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+          <a href="/">Weft</a>
+        </div>
+        <div class="footer-column">
+          <h2>Resources</h2>
+          <a href="https://pixie.ecnivs.com/guide" target="_blank" rel="noreferrer">Pixie docs <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+          <a href="https://olive.ecnivs.com/docs/" target="_blank" rel="noreferrer">Olive docs <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M200,64V168a8,8,0,0,1-16,0V83.31L69.66,197.66a8,8,0,0,1-11.32-11.32L172.69,72H88a8,8,0,0,1,0-16H192A8,8,0,0,1,200,64Z"></path></svg></a>
+          <a href="/docs/">Weft docs</a>
+        </div>
+        <div class="footer-column">
+          <h2>Legal</h2>
+          <a href="https://ecnivs.com/privacy/">Privacy policy</a>
+          <a href="https://ecnivs.com/terms/">Terms of service</a>
+          <a href="https://ecnivs.com/cancellation-refund/">Cancellation and refunds</a>
+        </div>
+      </nav>
+      <div class="footer-wordmark" aria-hidden="true"><span>ecnivs</span></div>
+    </div>
+    <div class="footer-base">
+      <div class="page-width footer-bottom">
+        <div class="footer-community">
+          <p>&copy; <a href="https://ecnivs.com/">ecnivs</a>.</p>
+          <nav aria-label="ecnivs social links">
+            <a href="https://github.com/ecnivslabs" target="_blank" rel="noreferrer" aria-label="ecnivs on GitHub"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,104v8a56.06,56.06,0,0,1-48.44,55.47A39.8,39.8,0,0,1,176,192v40a8,8,0,0,1-8,8H104a8,8,0,0,1-8-8V216H72a40,40,0,0,1-40-40A24,24,0,0,0,8,152a8,8,0,0,1,0-16,40,40,0,0,1,40,40,24,24,0,0,0,24,24H96v-8a39.8,39.8,0,0,1,8.44-24.53A56.06,56.06,0,0,1,56,112v-8a58.14,58.14,0,0,1,7.69-28.32A59.78,59.78,0,0,1,69.07,28,8,8,0,0,1,76,24a59.75,59.75,0,0,1,48,24h24a59.75,59.75,0,0,1,48-24,8,8,0,0,1,6.93,4,59.74,59.74,0,0,1,5.37,47.68A58,58,0,0,1,216,104Z"></path></svg></a>
+            <a href="https://www.youtube.com/@ecnivs" target="_blank" rel="noreferrer" aria-label="ecnivs on YouTube"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-15.49,113a8,8,0,0,1-4.77,5.49c-31.65,12.22-85.48,12-86,12H128c-.54,0-54.33.2-86-12a8,8,0,0,1-4.77-5.49C34.8,173.39,32,156.57,32,128s2.8-45.39,5.16-54.47A8,8,0,0,1,41.93,68c30.52-11.79,81.66-12,85.85-12h.27c.54,0,54.38-.18,86,12a8,8,0,0,1,4.77,5.49C221.2,82.61,224,99.43,224,128S221.2,173.39,218.84,182.47Z"></path></svg></a>
+            <a href="https://www.instagram.com/ecnivslabs/" target="_blank" rel="noreferrer" aria-label="ecnivs on Instagram"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg></a>
+            <a href="https://wa.me/919233429872" target="_blank" rel="noreferrer" aria-label="Contact ecnivs on WhatsApp"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M152.58,145.23l23,11.48A24,24,0,0,1,152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155ZM232,128A104,104,0,0,1,79.12,219.82L45.07,231.17a16,16,0,0,1-20.24-20.24l11.35-34.05A104,104,0,1,1,232,128Zm-40,24a8,8,0,0,0-4.42-7.16l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88A40,40,0,0,0,192,152Z"></path></svg></a>
+          </nav>
+        </div>
+        <a class="footer-back" href="#main" aria-label="Back to top"><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 256 256" aria-hidden="true"><path d="M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z"></path></svg></a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>
