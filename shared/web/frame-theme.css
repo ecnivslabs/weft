@@ -19,7 +19,7 @@
   --error: #ff6b80;
   --secondary: var(--muted);
   --line: var(--border);
-  --display: Inter, system-ui, sans-serif;
-  --label: 'Space Grotesk', system-ui, sans-serif;
+  --display: 'Google Sans Flex', system-ui, sans-serif;
+  --label: 'Google Sans Flex', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
 }

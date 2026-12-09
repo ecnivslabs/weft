@@ -13,7 +13,7 @@ const files = [
 ];
 const sharedFiles = [
   'base.css', 'frame-theme.css', 'favicon.svg',
-  ...['inter', 'space-grotesk', 'geist-mono'].flatMap(font => [`fonts/${font}-latin-wght-normal.woff2`, `fonts/${font}-LICENSE.txt`]),
+  ...['google-sans-flex', 'geist-mono'].flatMap(font => [`fonts/${font}-latin-wght-normal.woff2`, `fonts/${font}-LICENSE.txt`]),
 ];
 const mediaFiles = ['weft-preview.webp', 'source-preview.webp', 'source-poster.png', 'weft-poster.png'];
 for (const [name, expected] of Object.entries(fidelity.assets)) {

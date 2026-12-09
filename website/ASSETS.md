@@ -63,6 +63,6 @@ node website/scripts/prepare-hero.mjs
 
 ## Fonts and identity
 
-Inter, Space Grotesk and Geist Mono are bundled locally under the SIL Open Font License 1.1. Their copyright and license notices are in [shared/web/fonts/inter-LICENSE.txt](../shared/web/fonts/inter-LICENSE.txt) and [shared/web/fonts/space-grotesk-LICENSE.txt](../shared/web/fonts/space-grotesk-LICENSE.txt) and [shared/web/fonts/geist-mono-LICENSE.txt](../shared/web/fonts/geist-mono-LICENSE.txt).
+Google Sans Flex and Geist Mono are bundled locally under the SIL Open Font License 1.1. Their copyright and license notices are in [shared/web/fonts/google-sans-flex-LICENSE.txt](../shared/web/fonts/google-sans-flex-LICENSE.txt) and [shared/web/fonts/geist-mono-LICENSE.txt](../shared/web/fonts/geist-mono-LICENSE.txt).
 
-The square play mark and README banner are project identity artwork. They are not codec-output previews. The website palette follows the ecnivs frame: near-black, warm charcoal, cream, ginger and bronze.
+The square play mark and README banner are project identity artwork. They are not codec-output previews. The website palette follows the Ecnivs frame: near-black, warm charcoal, cream, ginger and bronze.
