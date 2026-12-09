@@ -58,7 +58,7 @@ export function buildDocs(destination, assets) {
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header page-width"><a class="wordmark" href="/" aria-label="Ecnivs Weft home"><span class="brand-pixels" aria-hidden="true"></span><span class="brand-text"><span class="brand-parent">Ecnivs</span> Weft</span></a><nav aria-label="Main navigation"><a href="/#problem">Problem</a><a href="/#watch">Compare</a><a href="/docs/" aria-current="page">Docs</a><a class="badge" href="https://github.com/ecnivslabs/weft">GitHub ↗</a></nav></header>
+<header class="site-header page-width"><a class="wordmark" href="/" aria-label="Ecnivs Weft home"><span class="brand-pixels" aria-hidden="true"></span><span class="brand-text"><span class="brand-parent">Ecnivs</span> Weft</span></a><nav aria-label="Main navigation"><a href="/#problem">Problem</a><a href="/#watch">Compare</a><a href="/#build">Encode</a><a class="badge" href="https://github.com/ecnivslabs/weft">GitHub ↗</a></nav></header>
 <div class="docs-layout page-width">
 <aside class="docs-sidebar"><nav aria-label="Documentation">${nav(page)}</nav></aside>
 <main id="main" class="doc-content">

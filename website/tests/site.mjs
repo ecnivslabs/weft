@@ -36,6 +36,8 @@ try {
   await page.waitForFunction(() => [...document.querySelectorAll('[data-choice]')].every(choice => !choice.disabled));
   assert.equal(await page.title(), 'Weft');
   assert.equal(await page.locator('header .wordmark').textContent(), 'Ecnivs Weft');
+  assert.equal(await page.locator('header nav a[href="/docs/"]').count(), 0);
+  assert.equal(await page.locator('footer a[href="/docs/"]').count(), 1);
   assert.equal(await page.locator('h1').evaluate(element => getComputedStyle(element).textTransform), 'uppercase');
   assert.equal(await page.locator('h1').evaluate(element => getComputedStyle(element).paintOrder), 'stroke');
   assert.equal(await page.locator('video,#player,[data-preview-button],[data-comparison] canvas').count(), 0);
