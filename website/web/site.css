@@ -105,10 +105,17 @@ code {
 }
 .wordmark {
   font-family: var(--label);
-  font-size: 30px;
+  font-size: 24px;
   line-height: 1;
-  font-weight: 800;
-  letter-spacing: -0.05em;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+.brand-text {
+  white-space: nowrap;
+}
+.brand-parent {
+  color: var(--muted);
+  font-weight: 500;
 }
 .brand-pixels {
   width: 26px;
@@ -895,7 +902,7 @@ h2 {
     gap: 14px;
   }
   .wordmark {
-    font-size: 27px;
+    font-size: 22px;
     gap: 8px;
   }
   .brand-pixels {
