@@ -24,6 +24,12 @@
   --error: #ff6b80;
   --secondary: var(--muted);
   --line: var(--border);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
 }
 
 .page-width {
@@ -145,6 +151,7 @@ code {
   min-height: 44px;
   padding: 9px 18px;
   border: 2px solid var(--control-border);
+  border-radius: var(--radius-pill);
   box-shadow: 4px 4px 0 var(--shadow);
   font-family: var(--label);
   font-size: 14px;
@@ -243,15 +250,6 @@ h2 {
     radial-gradient(120% 80% at 50% 0%, rgb(135 177 196 / 0.05), transparent 60%),
     var(--background);
   isolation: isolate;
-}
-.hero-cover::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(color-mix(in srgb, var(--border) 28%, transparent) 1px, transparent 1px);
-  background-size: 24px 24px;
-  z-index: -1;
-  pointer-events: none;
 }
 .hero-layout {
   display: grid;
@@ -448,6 +446,8 @@ h2 {
   padding: 0;
   text-align: left;
   border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
   background: var(--surface);
   box-shadow: 4px 4px 0 var(--shadow);
   transition:
@@ -624,6 +624,8 @@ h2 {
 .command-window {
   min-width: 0;
   border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
   background: var(--surface);
   box-shadow: 4px 4px 0 var(--shadow);
 }
@@ -818,6 +820,7 @@ h2 {
   width: 44px;
   height: 44px;
   border: 2px solid var(--border);
+  border-radius: var(--radius-pill);
   color: var(--muted);
   text-decoration: none;
   transition: color 200ms;
