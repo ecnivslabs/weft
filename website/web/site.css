@@ -974,3 +974,5 @@ h2 {
     transform: none;
   }
 }
+:where(.story-boundary, .comparison-status) { border-radius: var(--radius-md); }
+:where(.skip-link:focus) { border-radius: var(--radius-pill); }

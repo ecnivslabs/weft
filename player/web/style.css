@@ -47,6 +47,10 @@ h1, h2 { margin: 0; overflow-wrap: anywhere; }
   .empty-film { width: 25px; height: 25px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+:where(.big-play, .icon-button) { border-radius: var(--radius-pill, 999px); }
+:where(.feedback, .player-message p) { border-radius: var(--radius-md, 12px); }
+:where(.settings-panel) { border-radius: var(--radius-lg, 16px); }
+:where(.settings-panel select) { border-radius: var(--radius-sm, 8px); }
 .page-width { max-width: 960px; margin: auto; padding: 24px; }
 .wordmark { font-size: 28px; font-weight: 700; }
 #video-title { margin-top: 24px; font-size: 20px; }

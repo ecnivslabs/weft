@@ -224,3 +224,8 @@
     padding: 16px;
   }
 }
+.doc-content code { border-radius: var(--radius-xs, 4px); }
+.doc-content pre,
+.doc-content blockquote,
+.docs-menu { border-radius: var(--radius-md, 12px); }
+.doc-content table { border-radius: var(--radius-md, 12px); overflow: hidden; }

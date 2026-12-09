@@ -17,3 +17,9 @@ button, summary, a { -webkit-tap-highlight-color: transparent; }
 .button:hover { background: var(--surface); }
 .primary { background: var(--accent); color: var(--on-accent); }
 .primary:hover { background: #deb084; }
+
+/* Material 3 corner scale */
+:where(button, .button, .badge) { border-radius: var(--radius-pill, 999px); }
+:where(input, select, textarea) { border-radius: var(--radius-sm, 8px); }
+:where(pre) { border-radius: var(--radius-md, 12px); }
+:where(code) { border-radius: var(--radius-xs, 4px); }

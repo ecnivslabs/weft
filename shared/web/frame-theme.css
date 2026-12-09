@@ -19,6 +19,12 @@
   --error: #ff6b80;
   --secondary: var(--muted);
   --line: var(--border);
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
   --display: 'Google Sans Flex', system-ui, sans-serif;
   --label: 'Google Sans Flex', system-ui, sans-serif;
   --mono: 'Geist Mono', ui-monospace, monospace;
